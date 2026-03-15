@@ -1,21 +1,14 @@
 <!DOCTYPE html>
-   <html>
-   <head>
-       <title>QuickBooks OAuth Callback</title>
-   </head>
-   <body>
-       <h1>Authorization Successful!</h1>
-       <p>Copy the entire URL from your browser's address bar:</p>
-       <div id="url" style="background: #f0f0f0; padding: 20px; margin: 20px 0; word-break: break-all; font-family: monospace;">
-           <script>
-               document.getElementById('url').innerText = window.location.href;
-           </script>
-       </div>
-       <p><strong>Instructions:</strong></p>
-       <ol>
-           <li>Select and copy the entire URL above</li>
-           <li>Go back to your terminal</li>
-           <li>Paste it when prompted</li>
-       </ol>
-   </body>
-   </html>
+  <html>
+  <head>
+    <title>QuickBooks Authorization</title>
+  </head>
+  <body>
+    <p>Connecting to QuickBooks, please wait...</p>
+    <script>
+      // Take the query params QB sent here and forward them to the local server
+      const params = window.location.search;
+      window.location.href = 'http://localhost:8000/callback' + params;
+    </script>
+  </body>
+  </html>
